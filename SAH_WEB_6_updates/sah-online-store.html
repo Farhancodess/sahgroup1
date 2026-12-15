@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAH Online Store — SAH International Group</title>
+<meta name="description" content="SAH Online Store — Easy Life. From mobile to your doorstep: Men Wear, Women Wear, Kids Wear, Toys, Accessories, and Leather Goods.">
+<link rel="icon" href="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* SAH Online Store flyer & logo colours (site fonts & main pillars preserved) */
+:root{
+  --os-teal:#0c4649;
+  --os-green:#176938;
+  --os-blue:#134e86;
+  --os-red:#b32028;
+  --os-gold:#d3a243;
+  --os-ink:#0b191a;
+}
+
+/* Service / Category Banner Headers */
+main .svc-head{display:flex;align-items:center;gap:.9rem;margin:0 0 1.25rem;padding:.65rem 2.6rem .65rem .65rem;border:0;color:#fff;background:var(--accent);clip-path:polygon(0 0,calc(100% - 1.5rem) 0,100% 50%,calc(100% - 1.5rem) 100%,0 100%)}
+main .svc-head h3{margin:0;color:inherit}
+main .svc-num{position:static;flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;border:3px solid var(--os-gold);background:#fff;color:var(--os-ink);font-weight:800;line-height:1}
+
+/* Category Tags */
+main .svc-tag{display:inline-block;border-radius:.6rem}
+main .svc-tag.green{background:var(--os-green);color:#fff}
+main .svc-tag.blue{background:var(--os-blue);color:#fff}
+main .svc-tag.red{background:var(--os-red);color:#fff}
+main .svc-tag.gold{background:var(--os-gold);color:var(--os-ink)}
+
+/* Product Categories Overview Tiles */
+main .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+@media(max-width:820px){main .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main .cat-grid{grid-template-columns:1fr}}
+main .cat-grid .tile{border-left:3px solid var(--os-red)}
+
+/* Online Store Product Showcase Grid (18 Empty Image Slots) */
+main .cat-block+.cat-block{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(12,70,73,.12)}
+main .cat-block-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+main .cat-block-head .svc-tag{margin:0}
+main .cat-hint{font-size:.85rem;opacity:.75}
+
+main .showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:820px){main .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main .showcase-grid{grid-template-columns:1fr}}
+
+main .prod-card{
+  background:#fff;
+  border:1px solid rgba(12,70,73,.16);
+  border-radius:.95rem;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 6px 18px rgba(11,25,26,.04);
+  transition:transform .18s ease,border-color .18s ease;
+}
+main .prod-card:hover{transform:translateY(-2px);border-color:var(--os-gold)}
+
+/* Empty Picture Slot Styling */
+main .pic-slot{
+  position:relative;
+  aspect-ratio:4/3;
+  margin:.65rem .65rem 0;
+  border-radius:.65rem;
+  border:2px dashed rgba(211,162,67,.75);
+  background:linear-gradient(135deg,rgba(12,70,73,.05),rgba(211,162,67,.08));
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+main .pic-slot img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:2;
+}
+/* Hide broken image icon automatically until you add the image file */
+main .pic-slot img[src=""],
+main .pic-slot img.is-empty{display:none}
+main .slot-placeholder{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.35rem;
+  text-align:center;
+  padding:1rem;
+  color:var(--os-teal);
+}
+main .slot-placeholder svg{width:28px;height:28px;stroke:var(--os-gold);fill:none;stroke-width:1.75}
+main .slot-placeholder strong{font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;color:var(--os-ink)}
+main .slot-placeholder span{font-size:.75rem;opacity:.75}
+main .slot-badge{
+  position:absolute;
+  top:.55rem;
+  left:.55rem;
+  z-index:1;
+  padding:.2rem .55rem;
+  border-radius:.4rem;
+  background:var(--os-red);
+  color:#fff;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+main .prod-body{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+main .prod-title{font-weight:700;font-size:1rem;color:var(--os-ink);margin:0}
+main .prod-meta{font-size:.84rem;opacity:.78;margin:0;line-height:1.45}
+main .prod-foot{margin-top:.55rem;padding-top:.55rem;border-top:1px solid rgba(12,70,73,.1);display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+main .prod-tag{font-size:.78rem;font-weight:600;color:var(--os-teal)}
+main .prod-link{font-size:.8rem;font-weight:600;color:var(--os-red);text-decoration:none}
+main .prod-link:hover{text-decoration:underline}
+
+/* Get in touch: exact sizing & single-line contact details */
+main .touch .ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+main .touch .ct-grid>.ct{min-width:0;container-type:inline-size}
+@media(min-width:640px){main .touch .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main .touch .ct-grid>.ct:nth-child(5){grid-column:1/-1}}
+@media(min-width:1040px){main .touch .ct-grid{grid-template-columns:repeat(6,minmax(0,1fr))}main .touch .ct-grid>.ct{grid-column:span 2}main .touch .ct-grid>.ct:nth-child(-n+2){grid-column:span 3}main .touch .ct-grid>.ct:nth-child(5){grid-column:span 2}}
+main .touch .ct a.val{display:block;max-width:100%;white-space:nowrap;overflow-wrap:normal;font-size:.95rem;font-size:clamp(.7rem,4.4cqi,1.05rem)}
+main .touch .ct-actions{flex-wrap:wrap}
+main .touch .ct .pill{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="SAH International Group, home"><span class="brand-mark">SAH</span><span class="brand-name"><span>INTERNATIONAL</span><span>GROUP</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="home.html">Home</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="companies-menu" aria-current="true">Companies</button>
+        <ul class="dd-menu" id="companies-menu">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html" aria-current="page">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="about-menu">About Us</button>
+        <ul class="dd-menu dd-menu-sm" id="about-menu">
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+        </ul>
+      </div>
+      <a href="careers.html">Careers</a>
+      <a href="contact-us.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>SAH Online Store</h1>
+        <p class="subtitle">Easy Life — From Mobile To Your Doorstep</p>
+        <p class="lede">Discover everyday fashion, kids essentials, toys, accessories, and genuine leather goods curated for effortless doorstep delivery.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalog">Browse showcase</a>
+          <a class="btn ghost" href="#contact">Inquire now</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stage">
+          <div class="plate">
+            <div class="face"><img src="assets/logos/sah-online-store.jpeg" alt="SAH Online Store logo" width="1575" height="1575"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights" aria-label="At a glance">
+    <div class="wrap">
+      <div class="hl-card">
+        <div class="hl"><span class="hl-num">6</span><span class="hl-label">Product categories</span></div>
+        <div class="hl"><span class="hl-num">18</span><span class="hl-label">Featured showcase items</span></div>
+        <div class="hl"><span class="hl-num">2</span><span class="hl-label">Regional hubs</span></div>
+        <div class="hl"><span class="hl-num">24/7</span><span class="hl-label">Digital storefront</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="companies" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Our product categories</h2>
+        <p>Explore our store collections across apparel, lifestyle, accessories, and leather goods.</p>
+      </div>
+      <div class="stack">
+
+        <!-- Section 1: Category Overview -->
+        <article class="svc" style="--accent:linear-gradient(90deg,#0c4649 55%,#d3a243)">
+          <div class="svc-head"><span class="svc-num">1</span><h3>Store Collections</h3></div>
+          <ul class="tiles cat-grid">
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h3l2 5-3 2v11H6V10L3 8l2-5h3l4 3 4-3z"/></svg></span><span>Men Wear</span></li>
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1.5 6L18 21H6l4.5-12L9 3z"/></svg></span><span>Women Wear</span></li>
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M7 21v-7l-2-2 3-3h8l3 3-2 2v7"/></svg></span><span>Kids Wear</span></li>
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="14" r="6"/></svg></span><span>Toys</span></li>
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M10 3h4v5h-4zM10 16h4v5h-4z"/></svg></span><span>Accessories</span></li>
+            <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></span><span>Leather Goods</span></li>
+          </ul>
+        </article>
+
+        <!-- Section 2: Product Showcase Gallery (18 Empty Picture Slots) -->
+        <article class="svc" style="--accent:linear-gradient(90deg,#176938,#134e86 55%,#d3a243)">
+          <div class="svc-head"><span class="svc-num">2</span><h3>Featured Store Showcase</h3></div>
+
+          <!-- 1. Men Wear (Slots 1-3) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag green">Men Wear</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Men Wear</span>
+                  <img src="assets/products/slot-01.jpg" alt="Men Wear Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 01</strong>
+                    <span>assets/products/slot-01.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Men's Formal &amp; Tailored Wear</h4>
+                  <p class="prod-meta">Suits, blazers, and smart formal essentials crafted for modern comfort.</p>
+                  <div class="prod-foot"><span class="prod-tag">Men Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Men Wear</span>
+                  <img src="assets/products/slot-02.jpg" alt="Men Wear Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 02</strong>
+                    <span>assets/products/slot-02.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Men's Casual Shirts &amp; Tees</h4>
+                  <p class="prod-meta">Breathable everyday shirts, polos, and relaxed weekend styles.</p>
+                  <div class="prod-foot"><span class="prod-tag">Men Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Men Wear</span>
+                  <img src="assets/products/slot-03.jpg" alt="Men Wear Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 03</strong>
+                    <span>assets/products/slot-03.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Men's Traditional &amp; Seasonal Wear</h4>
+                  <p class="prod-meta">Classic eastern attire and seasonal outerwear for every occasion.</p>
+                  <div class="prod-foot"><span class="prod-tag">Men Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Women Wear (Slots 4-6) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag red">Women Wear</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Women Wear</span>
+                  <img src="assets/products/slot-04.jpg" alt="Women Wear Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 04</strong>
+                    <span>assets/products/slot-04.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Women's Festive &amp; Occasion Dresses</h4>
+                  <p class="prod-meta">Elegant silhouettes and refined fabrics designed for celebrations.</p>
+                  <div class="prod-foot"><span class="prod-tag">Women Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Women Wear</span>
+                  <img src="assets/products/slot-05.jpg" alt="Women Wear Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 05</strong>
+                    <span>assets/products/slot-05.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Women's Everyday Pret &amp; Tops</h4>
+                  <p class="prod-meta">Effortless daily wear combining modern cuts with all-day comfort.</p>
+                  <div class="prod-foot"><span class="prod-tag">Women Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Women Wear</span>
+                  <img src="assets/products/slot-06.jpg" alt="Women Wear Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 06</strong>
+                    <span>assets/products/slot-06.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Women's Modest &amp; Seasonal Edit</h4>
+                  <p class="prod-meta">Graceful abayas, shawls, and curated seasonal wardrobe pieces.</p>
+                  <div class="prod-foot"><span class="prod-tag">Women Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Kids Wear (Slots 7-9) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag blue">Kids Wear</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Kids Wear</span>
+                  <img src="assets/products/slot-07.jpg" alt="Kids Wear Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 07</strong>
+                    <span>assets/products/slot-07.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Boys' Casual Sets &amp; Outfits</h4>
+                  <p class="prod-meta">Soft, durable cotton tees, trousers, and active playwear sets.</p>
+                  <div class="prod-foot"><span class="prod-tag">Kids Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Kids Wear</span>
+                  <img src="assets/products/slot-08.jpg" alt="Kids Wear Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 08</strong>
+                    <span>assets/products/slot-08.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Girls' Party &amp; Daily Dresses</h4>
+                  <p class="prod-meta">Bright, comfortable frocks and coordinated sets for growing kids.</p>
+                  <div class="prod-foot"><span class="prod-tag">Kids Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Kids Wear</span>
+                  <img src="assets/products/slot-09.jpg" alt="Kids Wear Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 09</strong>
+                    <span>assets/products/slot-09.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Toddler &amp; Infant Essentials</h4>
+                  <p class="prod-meta">Gentle, skin-friendly everyday outfits made for little ones.</p>
+                  <div class="prod-foot"><span class="prod-tag">Kids Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Toys (Slots 10-12) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag gold">Toys</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Toys</span>
+                  <img src="assets/products/slot-10.jpg" alt="Toys Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 10</strong>
+                    <span>assets/products/slot-10.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Soft Plush &amp; Cuddle Toys</h4>
+                  <p class="prod-meta">Huggable teddy bears and plush companions safe for all ages.</p>
+                  <div class="prod-foot"><span class="prod-tag">Toys &amp; Play</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Toys</span>
+                  <img src="assets/products/slot-11.jpg" alt="Toys Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 11</strong>
+                    <span>assets/products/slot-11.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Toy Vehicles &amp; Action Playsets</h4>
+                  <p class="prod-meta">Die-cast cars, tracks, and imaginative adventure sets for kids.</p>
+                  <div class="prod-foot"><span class="prod-tag">Toys &amp; Play</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Toys</span>
+                  <img src="assets/products/slot-12.jpg" alt="Toys Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 12</strong>
+                    <span>assets/products/slot-12.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Educational &amp; Building Blocks</h4>
+                  <p class="prod-meta">Creative puzzles and learning games designed to spark curiosity.</p>
+                  <div class="prod-foot"><span class="prod-tag">Toys &amp; Play</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Accessories (Slots 13-15) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag green">Accessories</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Accessories</span>
+                  <img src="assets/products/slot-13.jpg" alt="Accessories Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 13</strong>
+                    <span>assets/products/slot-13.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Classic &amp; Modern Wristwatches</h4>
+                  <p class="prod-meta">Statement timepieces for men and women with refined finishes.</p>
+                  <div class="prod-foot"><span class="prod-tag">Accessories</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Accessories</span>
+                  <img src="assets/products/slot-14.jpg" alt="Accessories Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 14</strong>
+                    <span>assets/products/slot-14.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Fashion Jewellery &amp; Necklaces</h4>
+                  <p class="prod-meta">Minimalist everyday chains, pendants, and occasion jewellery sets.</p>
+                  <div class="prod-foot"><span class="prod-tag">Accessories</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Accessories</span>
+                  <img src="assets/products/slot-15.jpg" alt="Accessories Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 15</strong>
+                    <span>assets/products/slot-15.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Sunglasses &amp; Style Essentials</h4>
+                  <p class="prod-meta">UV-protective eyewear, cufflinks, and finishing accents.</p>
+                  <div class="prod-foot"><span class="prod-tag">Accessories</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Leather Goods (Slots 16-18) -->
+          <div class="cat-block">
+            <div class="cat-block-head">
+              <span class="svc-tag blue">Leather Goods</span>
+              <span class="cat-hint">3 Showcase Slots</span>
+            </div>
+            <div class="showcase-grid">
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Leather Goods</span>
+                  <img src="assets/products/slot-16.jpg" alt="Leather Goods Item 1" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 16</strong>
+                    <span>assets/products/slot-16.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Leather Handbags &amp; Totes</h4>
+                  <p class="prod-meta">Structured handbags and everyday carryalls built for durability.</p>
+                  <div class="prod-foot"><span class="prod-tag">Leather Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Leather Goods</span>
+                  <img src="assets/products/slot-17.jpg" alt="Leather Goods Item 2" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 17</strong>
+                    <span>assets/products/slot-17.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Men's Wallets &amp; Cardholders</h4>
+                  <p class="prod-meta">Slim bi-fold wallets and executive card cases in rich finishes.</p>
+                  <div class="prod-foot"><span class="prod-tag">Leather Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+
+              <div class="prod-card">
+                <div class="pic-slot">
+                  <span class="slot-badge">Leather Goods</span>
+                  <img src="assets/products/slot-18.jpg" alt="Leather Goods Item 3" onerror="this.classList.add('is-empty')">
+                  <div class="slot-placeholder">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <strong>Photo Slot 18</strong>
+                    <span>assets/products/slot-18.jpg</span>
+                  </div>
+                </div>
+                <div class="prod-body">
+                  <h4 class="prod-title">Leather Belts &amp; Travel Accessories</h4>
+                  <p class="prod-meta">Classic dress belts, passport sleeves, and daily leather essentials.</p>
+                  <div class="prod-foot"><span class="prod-tag">Leather Collection</span><a class="prod-link" href="#contact">Inquire &rarr;</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="touch" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <p>Reach SAH Online Store by email, phone or WhatsApp.</p>
+      </div>
+      <div class="ct-grid">
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>Pakistan</h3>
+          <a class="val" href="tel:+923188206062">+92-318-8206062</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/923188206062" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+923188206062">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>UAE</h3>
+          <a class="val" href="tel:+971552088755">+971-55-2088755</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/971552088755" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+971552088755">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:sahonlinestoreofficial@gmail.com">sahonlinestoreofficial@gmail.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:sahonlinestoreofficial@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:your-second-email@example.com">your-second-email@example.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:your-second-email@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <h3>Website</h3>
+          <a class="val" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener">www.sahinternationalgroup.com</a>
+          <div class="ct-actions"><a class="pill primary" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Visit website</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 id="cta-title">Easy Life — From Mobile To Your Doorstep</h2>
+          <p>Explore SAH Online Store collections and connect with our team for orders and wholesale inquiries.</p>
+        </div>
+        <a class="btn" href="contact-us.html">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="home.html" aria-label="SAH International Group, home"><img src="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg" alt="SAH International Group logo" width="118" height="118" loading="lazy"></a>
+        <p>Sixteen companies, one group.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="home.html#companies">Companies</a></li>
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our companies</h4>
+        <ul class="cols">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; <span id="year">2026</span> SAH International Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

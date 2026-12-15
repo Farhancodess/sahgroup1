@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — SAH International Group</title>
+<meta name="description" content="Contact SAH International Group: office address, WhatsApp, email, website and social links.">
+<link rel="icon" href="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Contact Us page */
+.contact-hero{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
+.contact-hero .lede{max-width:58ch;margin:0}
+.contact-main{padding:0 0 clamp(3.5rem,7vw,6rem)}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.6rem;align-items:start}
+
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.c-card{display:flex;flex-direction:column;gap:.85rem;padding:1.5rem;background:var(--white);border:1px solid var(--line);border-radius:18px;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
+.c-card.wide{grid-column:1/-1}
+@media (hover:hover){.c-card:hover{transform:translateY(-4px);border-color:rgba(184,146,74,.6);box-shadow:0 2px 4px rgba(14,39,71,.06),0 14px 28px -6px rgba(14,39,71,.2),0 34px 56px -26px rgba(14,39,71,.28)}}
+.c-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--nav-gold);color:var(--navy)}
+.c-icon svg,.c-btn svg,.send svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-icon svg{width:23px;height:23px}
+.c-btn svg,.send svg{width:18px;height:18px}
+svg.fill{fill:currentColor!important;stroke:none!important}
+.c-card h3{font-size:1.55rem;line-height:1.1}
+.c-note{margin:-.45rem 0 0;font-size:.88rem;color:var(--muted)}
+.c-value{font-size:1.08rem;font-weight:600;font-style:normal;line-height:1.45;color:var(--navy);text-decoration:none;overflow-wrap:anywhere}
+a.c-value:hover{text-decoration:underline;text-underline-offset:3px}
+.c-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.2rem}
+.c-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border:1px solid rgba(14,39,71,.22);border-radius:999px;font-size:.9rem;font-weight:600;color:var(--navy);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.c-btn:hover{background:var(--sky);border-color:rgba(14,39,71,.4)}
+.c-btn.primary{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.c-btn.primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+
+.form-card{position:relative;overflow:hidden;padding:clamp(1.6rem,3.4vw,2.4rem);border-radius:22px;color:rgba(255,255,255,.82);background:radial-gradient(circle at 88% 0,rgba(74,134,204,.38),transparent 55%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/44px 44px,var(--navy)}
+.form-card::before{content:"";position:absolute;top:-24%;right:-16%;width:56%;aspect-ratio:1;border:1px solid rgba(184,146,74,.75);border-radius:50%;pointer-events:none}
+.form-card>*{position:relative}
+.form-card h2{margin-bottom:.6rem;font-size:clamp(2rem,3.6vw,2.6rem);line-height:1.05;color:var(--white)}
+.form-intro{margin:0 0 1.6rem;font-size:.97rem}
+.field{margin-bottom:1.05rem}
+.field label{display:block;margin-bottom:.4rem;font-size:.92rem;font-weight:600;color:var(--white)}
+.field .opt{font-weight:400;color:rgba(255,255,255,.65)}
+.field input,.field textarea{display:block;width:100%;padding:.8rem .95rem;font:inherit;color:var(--ink);background:var(--white);border:2px solid transparent;border-radius:10px}
+.field textarea{min-height:130px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#76889d}
+.field [aria-invalid="true"]{border-color:#ff9a9a}
+.err{margin:.4rem 0 0;font-size:.86rem;color:#ffc9c9}
+.err:empty{display:none}
+.send{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:1.4rem;border:0;cursor:pointer;font:600 1rem "Figtree",sans-serif;background:var(--gold-soft);color:var(--navy)}
+.send:hover{background:#e8cd93}
+.form-status{margin:1rem 0 0;font-size:.92rem;color:var(--white)}
+.form-status:empty{display:none}
+.form-status a{color:var(--gold-soft);text-underline-offset:3px}
+
+@media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.contact-cards{grid-template-columns:1fr}.c-card{padding:1.3rem}}
+@media (prefers-reduced-motion:reduce){.c-card,.c-card:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="SAH International Group, home"><span class="brand-mark">SAH</span><span class="brand-name"><span>INTERNATIONAL</span><span>GROUP</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="home.html">Home</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="companies-menu">Companies</button>
+        <ul class="dd-menu" id="companies-menu">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="about-menu">About Us</button>
+        <ul class="dd-menu dd-menu-sm" id="about-menu">
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+        </ul>
+      </div>
+      <a href="careers.html">Careers</a>
+      <a href="contact-us.html" aria-current="page">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero contact-hero">
+    <div class="wrap">
+      <h1>Contact Us</h1>
+      <p class="lede">Reach SAH International Group by phone, WhatsApp, email or in person, or send a message below and it will open in WhatsApp, ready to send.</p>
+    </div>
+  </section>
+
+  <section class="contact-main">
+    <div class="wrap contact-grid">
+
+      <div class="contact-cards">
+        <article class="c-card wide">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <h3>Visit our office</h3>
+          <address class="c-value">Office No. 106, Gohar Complex, Liaquat Ali Khan Road, Block 9, Tina Square, Model Colony, Karachi</address>
+          <div class="c-actions"><a class="c-btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Office%20No.%20106%2C%20Gohar%20Complex%2C%20Liaquat%20Ali%20Khan%20Road%2C%20Block%209%2C%20Tina%20Square%2C%20Model%20Colony%2C%20Karachi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Get directions</a></div>
+        </article>
+
+        <article class="c-card">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>Pakistan</h3>
+          <p class="c-note">WhatsApp</p>
+          <a class="c-value" href="tel:+923188206062">+92-318-8206062</a>
+          <div class="c-actions">
+            <a class="c-btn primary" href="https://wa.me/923188206062" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="c-btn" href="tel:+923188206062">Call</a>
+          </div>
+        </article>
+
+        <article class="c-card">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>UAE</h3>
+          <p class="c-note">WhatsApp</p>
+          <a class="c-value" href="tel:+971552088755">+971-55-2088755</a>
+          <div class="c-actions">
+            <a class="c-btn primary" href="https://wa.me/971552088755" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="c-btn" href="tel:+971552088755">Call</a>
+          </div>
+        </article>
+
+        <article class="c-card">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="c-value" href="mailto:info@sahinternationalgroup.com">info@sahinternationalgroup.com</a>
+          <div class="c-actions"><a class="c-btn primary" href="mailto:info@sahinternationalgroup.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+
+        <article class="c-card">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="c-value" href="mailto:sahinternationalgroup@gmail.com">sahinternationalgroup@gmail.com</a>
+          <div class="c-actions"><a class="c-btn primary" href="mailto:sahinternationalgroup@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+
+        <article class="c-card">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <h3>Website</h3>
+          <a class="c-value" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener">www.sahinternationalgroup.com</a>
+          <div class="c-actions"><a class="c-btn primary" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Visit website</a></div>
+        </article>
+
+        <article class="c-card wide">
+          <span class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>
+          <h3>Follow us</h3>
+          <!-- Replace these three links with the group's own profile URLs -->
+          <div class="c-actions">
+            <a class="c-btn" href="https://www.facebook.com/share/14uXFuSukSN/" target="_blank" rel="noopener"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>Facebook</a>
+            <a class="c-btn" href="https://www.instagram.com/sahinternationalgroup?srtk=MXRjeTZzOXJqdXQwaw%3D%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <a class="c-btn" href="https://www.tiktok.com/@sahinternationalgroup" target="_blank" rel="noopener"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>TikTok</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="form-card">
+        <h2>Send us a message</h2>
+        <p class="form-intro">Fill in the form and your message opens in WhatsApp, ready to send to our Pakistan number.</p>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="cf-name-err">
+            <p class="err" id="cf-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="cf-email-err">
+            <p class="err" id="cf-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="With country code" aria-describedby="cf-phone-err">
+            <p class="err" id="cf-phone-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-subject">Subject</label>
+            <input id="cf-subject" name="subject" type="text" placeholder="What is this about?" required aria-describedby="cf-subject-err">
+            <p class="err" id="cf-subject-err"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Tell us what you need." required aria-describedby="cf-message-err"></textarea>
+            <p class="err" id="cf-message-err"></p>
+          </div>
+          <button class="btn send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>Send on WhatsApp</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="home.html" aria-label="SAH International Group, home"><img src="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg" alt="SAH International Group logo" width="118" height="118" loading="lazy"></a>
+        <p>Sixteen companies, one group.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="home.html#companies">Companies</a></li>
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our companies</h4>
+        <ul class="cols">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; <span id="year">2026</span> SAH International Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Contact form: validate, then open WhatsApp click-to-chat with the details pre-filled (no backend).
+(() => {
+  const WHATSAPP_NUMBER = '923188206062'; // +92 318 8206062
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const rules = {
+    name:    v => v.length >= 2 || 'Please enter your name.',
+    email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Please enter a valid email address.',
+    phone:   v => v === '' || /^\+?[\d\s\-().]{7,20}$/.test(v) || 'Please enter a valid phone number.',
+    subject: v => v.length >= 2 || 'Please enter a subject.',
+    message: v => v.length >= 5 || 'Please write your message.'
+  };
+
+  const check = field => {
+    const input = form.elements[field];
+    const result = rules[field](input.value.trim());
+    const ok = result === true;
+    input.setAttribute('aria-invalid', String(!ok));
+    document.getElementById('cf-' + field + '-err').textContent = ok ? '' : result;
+    return ok;
+  };
+
+  Object.keys(rules).forEach(f => form.elements[f].addEventListener('input', () => {
+    if (form.elements[f].getAttribute('aria-invalid') === 'true') check(f);
+  }));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    status.textContent = '';
+    const invalid = Object.keys(rules).filter(f => !check(f));
+    if (invalid.length) { form.elements[invalid[0]].focus(); return; }
+
+    const v = f => form.elements[f].value.trim();
+    const text = [
+      'Hello SAH International Group,',
+      '',
+      'Name: ' + v('name'),
+      'Email: ' + v('email'),
+      'Phone: ' + (v('phone') || 'Not provided'),
+      'Subject: ' + v('subject'),
+      '',
+      'Message:',
+      v('message')
+    ].join('\n');
+    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null; else window.location.href = url;
+
+    status.textContent = 'WhatsApp is opening with your message. If nothing happens, ';
+    const link = document.createElement('a');
+    link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'open WhatsApp here.';
+    status.appendChild(link);
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

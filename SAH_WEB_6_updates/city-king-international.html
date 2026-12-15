@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City King International — SAH International Group</title>
+<meta name="description" content="City King International offers sales and marketing services: digital and traditional marketing, audience-based marketing, and strategic sales solutions.">
+<link rel="icon" href="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* City King International logo-inspired palette (site fonts & core theme preserved) */
+:root{
+  --cki-gold:#c99c33;
+  --cki-gold-light:#e5be5c;
+  --cki-blue:#53a8d8;
+  --cki-blue-dark:#1e6fa0;
+  --cki-green:#2e8b43;
+  --cki-red:#c92a2e;
+  --cki-ink:#111111;
+}
+
+/* Subtle architectural accent on hero & highlights matching CKI skyline emblem */
+main .hero{position:relative;overflow:hidden}
+main .hero .subtitle{color:var(--cki-gold);font-weight:600}
+main .hero .btn:not(.ghost){background:var(--cki-ink);color:var(--cki-gold-light);border:1px solid var(--cki-gold)}
+main .hero .btn:not(.ghost):hover{background:var(--cki-gold);color:var(--cki-ink)}
+main .hero .plate{border:2px solid rgba(201,156,51,.35);box-shadow:0 18px 40px rgba(17,17,17,.12)}
+
+main .hl-card{border-top:3px solid var(--cki-gold)}
+main .hl-num{color:var(--cki-ink)}
+
+/* Service Section Headers */
+main .svc-head{
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  margin:0 0 1.25rem;
+  padding:.65rem 2.6rem .65rem .65rem;
+  border:0;
+  color:#fff;
+  background:var(--accent);
+  clip-path:polygon(0 0,calc(100% - 1.5rem) 0,100% 50%,calc(100% - 1.5rem) 100%,0 100%);
+}
+main .svc-head h3{margin:0;color:inherit}
+main .svc-num{
+  position:static;
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:2.5rem;
+  height:2.5rem;
+  border-radius:50%;
+  border:3px solid var(--cki-gold);
+  background:#fff;
+  color:var(--cki-ink);
+  font-weight:800;
+  line-height:1;
+}
+main .svc.sales .svc-head{color:var(--cki-gold-light)}
+main .svc.sales .svc-num{background:var(--cki-ink);color:var(--cki-gold-light)}
+
+/* Category Tags */
+main .svc-tag{display:inline-block;border-radius:.6rem;font-weight:600}
+main .svc-tag.green{background:var(--cki-green);color:#fff}
+main .svc-tag.blue{background:var(--cki-blue-dark);color:#fff}
+main .svc-tag.gold{background:var(--cki-gold);color:var(--cki-ink)}
+
+/* Service Tiles */
+main .tile{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+main .tile:hover{transform:translateY(-2px);border-color:var(--cki-gold);box-shadow:0 8px 20px rgba(17,17,17,.06)}
+main .tile .ico-wrap{color:var(--cki-blue-dark)}
+main .svc.sales .tile .ico-wrap{color:var(--cki-gold)}
+main .tile small{display:block;margin-top:.3rem;font-size:.88rem;line-height:1.5;opacity:.82}
+
+main .sales-group+.sales-group{margin-top:1.6rem}
+main .sales-group>.svc-tag{margin-bottom:.9rem}
+main .sales .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+main .sales .tile{align-items:flex-start}
+@media(max-width:700px){main .sales .tiles{grid-template-columns:1fr}}
+
+/* Get in touch: keep contact details on one line */
+main .touch .ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+main .touch .ct-grid>.ct{min-width:0;container-type:inline-size;border-top:2px solid transparent;transition:border-color .2s ease}
+main .touch .ct-grid>.ct:hover{border-top-color:var(--cki-gold)}
+@media(min-width:640px){main .touch .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main .touch .ct-grid>.ct:nth-child(5){grid-column:1/-1}}
+@media(min-width:1040px){main .touch .ct-grid{grid-template-columns:repeat(6,minmax(0,1fr))}main .touch .ct-grid>.ct{grid-column:span 2}main .touch .ct-grid>.ct:nth-child(-n+2){grid-column:span 3}main .touch .ct-grid>.ct:nth-child(5){grid-column:span 2}}
+main .touch .ct a.val{display:block;max-width:100%;white-space:nowrap;overflow-wrap:normal;font-size:.95rem;font-size:clamp(.7rem,4.4cqi,1.05rem)}
+main .touch .ct-actions{flex-wrap:wrap}
+main .touch .ct .pill{white-space:nowrap}
+main .touch .ct .pill.primary{background:var(--cki-ink);color:var(--cki-gold-light);border-color:var(--cki-ink)}
+main .touch .ct .pill.primary:hover{background:var(--cki-gold);color:var(--cki-ink);border-color:var(--cki-gold)}
+
+/* CTA Banner Accent */
+main .cta-panel{border-left:4px solid var(--cki-gold)}
+main .cta-panel .btn{background:var(--cki-ink);color:var(--cki-gold-light);border:1px solid var(--cki-gold)}
+main .cta-panel .btn:hover{background:var(--cki-gold);color:var(--cki-ink)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="SAH International Group, home"><span class="brand-mark">SAH</span><span class="brand-name"><span>INTERNATIONAL</span><span>GROUP</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="home.html">Home</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="companies-menu" aria-current="true">Companies</button>
+        <ul class="dd-menu" id="companies-menu">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html" aria-current="page">City King International</a></li>
+        </ul>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="about-menu">About Us</button>
+        <ul class="dd-menu dd-menu-sm" id="about-menu">
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+        </ul>
+      </div>
+      <a href="careers.html">Careers</a>
+      <a href="contact-us.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>City King International</h1>
+        <p class="subtitle">Sales &amp; Marketing Services</p>
+        <p class="lede">Transform your business with City King International, your global partner for growth.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#services">Explore our services</a>
+          <a class="btn ghost" href="contact-us.html">Contact us</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stage">
+          <div class="plate">
+            <div class="face"><img src="assets/logos/city-king-international.jpeg" alt="City King International logo" width="1575" height="1575"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights" aria-label="At a glance">
+    <div class="wrap">
+      <div class="hl-card">
+        <div class="hl"><span class="hl-num">3</span><span class="hl-label">Service areas</span></div>
+        <div class="hl"><span class="hl-num">10</span><span class="hl-label">Sales approaches</span></div>
+        <div class="hl"><span class="hl-num">7</span><span class="hl-label">Marketing services</span></div>
+        <div class="hl"><span class="hl-num">2</span><span class="hl-label">Audience segments</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="companies" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Our services</h2>
+        <p>Sales and marketing, organised in three focus areas.</p>
+      </div>
+      <div class="stack">
+
+        <article class="svc sales" style="--accent:linear-gradient(90deg,#111111 55%,#9e761e)">
+          <div class="svc-head"><span class="svc-num">1</span><h3>Our Sales Services</h3></div>
+          <div class="sales-group">
+            <span class="svc-tag green">Major Sales Models</span>
+            <ul class="tiles two">
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 10 12 14.5l4.5-4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span>Inbound Sales<small>Attracts customers organically through content, marketing and self-serve tools, like web forms or free trials, so they reach out to your team first.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span>Outbound Sales<small>Proactively reaches out to potential buyers through cold calling, targeted email sequences or booked appointments.</small></span></li>
+            </ul>
+          </div>
+          <div class="sales-group">
+            <span class="svc-tag blue">Core Value &amp; Methodological Strategies</span>
+            <ul class="tiles two">
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3.5V15H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7 9h8M7 12h5"/></svg></span><span>Consultative Selling<small>Positions the salesperson as a trusted long-term advisor who listens to the buyer’s challenges and helps weigh options rather than pushing a hard pitch.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>Solution Selling<small>Focuses on identifying and resolving a customer’s specific, complex pain points with a customised product or service configuration.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>Value-Based Selling<small>Centres the conversation on measurable business impact, ROI and unique value proposition rather than individual features.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span>Account-Based Selling (ABS)<small>Treats individual high-value target companies as distinct markets, coordinating personalised marketing and sales outreach across multiple decision-makers.</small></span></li>
+            </ul>
+          </div>
+          <div class="sales-group">
+            <span class="svc-tag gold">Selling Styles &amp; Frameworks</span>
+            <ul class="tiles two">
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></span><span>Transactional Selling<small>Relies on fast, direct pitches for short sales cycles, retail, real estate or one-time purchases with minimal relationship building.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg></span><span>SPIN Selling<small>Uses a structured questioning framework centred on Situation, Problem, Implication and Need-payoff to guide prospects.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="2.6"/><circle cx="5.5" cy="17" r="2.6"/><circle cx="18.5" cy="17" r="2.6"/><path d="M10.2 9 7 14.6M13.8 9 17 14.6M8.1 17h7.8"/></svg></span><span>Social / Community Selling<small>Builds brand trust and customer loyalty through online communities, peer engagement and thought leadership.</small></span></li>
+              <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg></span><span>Challenger Sale<small>Educates prospects by offering a new perspective, challenging their current assumptions and taking commercial control of the conversation.</small></span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc" style="--accent:linear-gradient(90deg,#1e6fa0,#2e8b43)">
+          <div class="svc-head"><span class="svc-num">2</span><h3>Our Marketing Services</h3></div>
+          <div class="svc-cols">
+            <div>
+              <span class="svc-tag green">Digital Marketing</span>
+              <ul class="tiles">
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></span><span>Content Marketing</span></li>
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span><span>Social Media Marketing</span></li>
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 12v-2M10.5 12V8M13 12v-3"/></svg></span><span>Search Engine Marketing</span></li>
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span>Email Marketing</span></li>
+              </ul>
+            </div>
+            <div>
+              <span class="svc-tag blue">Traditional Marketing</span>
+              <ul class="tiles">
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M8 14v6M16 14v6M7 8h10M7 11h6"/></svg></span><span>Print &amp; Billboard Ads</span></li>
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="m3.5 9.5 8.5 6 8.5-6"/></svg></span><span>Direct Mail</span></li>
+                <li class="tile"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/></svg></span><span>Broadcast Ads</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc" style="--accent:linear-gradient(90deg,#9e1f22,#c92a2e 55%,#c99c33)">
+          <div class="svc-head"><span class="svc-num">3</span><h3>Audience Based Marketing</h3></div>
+          <ul class="tiles two">
+            <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c3 0 5 2 5 4.8"/></svg></span><span>B2C<small>Business to Consumer</small></span></li>
+            <li class="tile big"><span class="ico-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="8" height="12" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/><path d="M6 12h2M6 16h2M16 8h2M16 12h2M16 16h2"/></svg></span><span>B2B<small>Business to Business</small></span></li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="touch" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <p>Reach City King International by email, phone or WhatsApp.</p>
+      </div>
+      <div class="ct-grid">
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>Pakistan</h3>
+          <a class="val" href="tel:+923188206062">+92-318-8206062</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/923188206062" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+923188206062">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>UAE</h3>
+          <a class="val" href="tel:+971552088755">+971-55-2088755</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/971552088755" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+971552088755">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:sahinternationalofficial@gmail.com">sahinternationalofficial@gmail.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:sahinternationalofficial@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:your-second-email@example.com">your-second-email@example.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:your-second-email@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <h3>Website</h3>
+          <a class="val" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener">www.sahinternationalgroup.com</a>
+          <div class="ct-actions"><a class="pill primary" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Visit website</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 id="cta-title">Transform your business with City King International</h2>
+          <p>Sales and marketing services, your global partner for growth.</p>
+        </div>
+        <a class="btn" href="contact-us.html">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="home.html" aria-label="SAH International Group, home"><img src="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg" alt="SAH International Group logo" width="118" height="118" loading="lazy"></a>
+        <p>Sixteen companies, one group.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="home.html#companies">Companies</a></li>
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our companies</h4>
+        <ul class="cols">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; <span id="year">2026</span> SAH International Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

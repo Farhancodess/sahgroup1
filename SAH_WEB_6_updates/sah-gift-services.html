@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAH Gift Services — SAH International Group</title>
+<meta name="description" content="SAH Gift Services helps you send gifts to your loved ones. We deliver your emotions.">
+<link rel="icon" href="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* SAH Gift Services: flyer-inspired accents. Flyer palette: black #0f100f, gold #be9f61 / #e2c27a, red #bb0a0b / #cf1111, rose #740915. Header and footer are left as on every other page. */
+:root{--sg-black:#0f100f;--sg-gold:#be9f61;--sg-gold-lt:#e2c27a;--sg-red:#bb0a0b;--sg-red-dk:#8e0a0a;--sg-rose:#740915;--sg-grad-black:linear-gradient(135deg,#2b2b2b,#0f100f);--sg-grad-red:linear-gradient(135deg,#cf1111,#8e0a0a);--sg-grad-gold:linear-gradient(135deg,#efd592,#be9f61)}
+/* text colours */
+main .hero h1,main section .section-head h2,main .touch .ct h3{color:var(--sg-black)}
+main .hero .subtitle{color:var(--sg-red)}
+main .hero .lede,main section .section-head p{color:var(--sg-rose)}
+main .touch .ct a.val{color:var(--sg-red)}
+/* accents */
+main section .section-head h2{text-decoration:underline;text-decoration-color:var(--sg-gold);text-decoration-thickness:.12em;text-underline-offset:.22em}
+main .ct-ico{background:var(--sg-grad-black);color:var(--sg-gold-lt);box-shadow:inset 0 0 0 2px var(--sg-gold)}
+main .ct-ico svg{stroke:var(--sg-gold-lt)}
+main .btn:not(.ghost){background:var(--sg-grad-red);border-color:var(--sg-red-dk);color:#fff}
+main .btn:not(.ghost):hover{filter:brightness(1.12)}
+main .touch .ct .pill.primary{background:var(--sg-black);border-color:var(--sg-black);color:#fff}
+main .touch .ct .pill.primary:hover{background:var(--sg-red);border-color:var(--sg-red)}
+main .cta-panel{background:linear-gradient(135deg,#2b2b2b,#0f100f 60%,#0a0f13)}
+main .cta-panel h2{color:var(--sg-gold-lt)}
+main .cta-panel p{color:#eadfce}
+main .cta-panel .btn{background:var(--sg-grad-gold);border-color:var(--sg-gold);color:var(--sg-black)}
+/* gallery: 9 empty picture slots and an empty 3-4 line text area, to be filled later */
+.pg-text{display:block;max-width:70ch;margin:1.25rem 0 0;line-height:1.7;color:var(--sg-rose)}
+.pg-text:empty{min-height:6.8em;background:linear-gradient(rgba(116,9,21,.12),rgba(116,9,21,.12)) 0 .5em/100% .7em no-repeat,linear-gradient(rgba(116,9,21,.12),rgba(116,9,21,.12)) 0 2.2em/94% .7em no-repeat,linear-gradient(rgba(116,9,21,.12),rgba(116,9,21,.12)) 0 3.9em/100% .7em no-repeat,linear-gradient(rgba(116,9,21,.12),rgba(116,9,21,.12)) 0 5.6em/58% .7em no-repeat}
+.pg-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.75rem}
+.pg-slot{margin:0;aspect-ratio:4/3;border-radius:.9rem;overflow:hidden}
+.pg-slot img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-slot:empty{display:grid;place-items:center;background:linear-gradient(135deg,rgba(15,16,15,.06),rgba(190,159,97,.18));box-shadow:inset 0 0 0 1px rgba(190,159,97,.5)}
+.pg-slot:empty::after{content:"";width:2.5rem;height:2.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23be9f61' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.5'/%3E%3Cpath d='m21 16-5-5-9 9'/%3E%3C/svg%3E") center/contain no-repeat}
+.pg-slot:last-child{grid-column:1/-1;aspect-ratio:8/3}
+@media(min-width:900px){.pg-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.pg-slot:last-child{grid-column:auto;aspect-ratio:4/3}}
+/* contact cards: keep details on one line */
+main .touch .ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+main .touch .ct-grid>.ct{min-width:0;container-type:inline-size}
+@media(min-width:640px){main .touch .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main .touch .ct a.val{display:block;max-width:100%;white-space:nowrap;overflow-wrap:normal;font-size:.95rem;font-size:clamp(.7rem,4.4cqi,1.05rem)}
+main .touch .ct-actions{flex-wrap:wrap}
+main .touch .ct .pill{white-space:nowrap}
+/* social links */
+.sm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem;margin-top:2rem}
+.sm-label{font-weight:600;color:var(--sg-rose)}
+.sm a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--sg-grad-black);color:var(--sg-gold-lt);box-shadow:inset 0 0 0 2px var(--sg-gold);transition:transform .2s,background .2s}
+.sm a:hover{transform:translateY(-2px);background:var(--sg-red)}
+.sm a:focus-visible{outline:2px solid var(--sg-gold);outline-offset:3px}
+.sm svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.sm a{transition:none}.sm a:hover{transform:none}}
+</style>
+
+
+
+
+
+
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="SAH International Group, home"><span class="brand-mark">SAH</span><span class="brand-name"><span>INTERNATIONAL</span><span>GROUP</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="home.html">Home</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="companies-menu" aria-current="true">Companies</button>
+        <ul class="dd-menu" id="companies-menu">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html" aria-current="page">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="about-menu">About Us</button>
+        <ul class="dd-menu dd-menu-sm" id="about-menu">
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+        </ul>
+      </div>
+      <a href="careers.html">Careers</a>
+      <a href="contact-us.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>SAH Gift Services</h1>
+        <p class="subtitle">Send Gifts To Your Loved Ones</p>
+        <p class="lede">We deliver your emotions. SAH Gift Services helps you send gifts to your loved ones.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Contact us</a>
+          <a class="btn ghost" href="#gallery">Gift gallery</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stage">
+          <div class="plate">
+            <div class="face"><img src="assets/logos/sah-gift-services.jpeg" alt="SAH Gift Services logo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="companies" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Gift gallery</h2>
+      </div>
+      <!-- Text area: type 3 to 4 lines of text between the tags below. Picture slots: put an img tag inside each figure. -->
+      <p class="pg-text"><!-- Add 3 to 4 lines of text here --></p>
+      <div class="pg-gallery">
+        <figure class="pg-slot"><!-- Picture 1: add <img src="assets/gifts/gift-1.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 2: add <img src="assets/gifts/gift-2.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 3: add <img src="assets/gifts/gift-3.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 4: add <img src="assets/gifts/gift-4.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 5: add <img src="assets/gifts/gift-5.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 6: add <img src="assets/gifts/gift-6.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 7: add <img src="assets/gifts/gift-7.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 8: add <img src="assets/gifts/gift-8.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+        <figure class="pg-slot"><!-- Picture 9: add <img src="assets/gifts/gift-9.jpg" alt="SAH Gift Services"> here --></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="touch" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Contact us</h2>
+        <p>Get in touch with SAH Gift Services by phone, WhatsApp or email.</p>
+      </div>
+      <div class="ct-grid">
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>Pakistan</h3>
+          <a class="val" href="tel:+923188206062">+92-318-8206062</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/923188206062" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+923188206062">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg></span>
+          <h3>UAE</h3>
+          <a class="val" href="tel:+971552088755">+971-55-2088755</a>
+          <div class="ct-actions">
+            <a class="pill primary" href="https://wa.me/971552088755" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path stroke="none" fill="currentColor" d="M9.2 8.2c.3-.4.8-.4 1 0l.8 1.5c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.5.8c.4.2.4.7 0 1-.7.8-1.6 1-2.6.6-2.4-1-4.3-2.9-5.2-5.2-.3-.9-.1-1.8.6-2.5z"/></svg>WhatsApp</a>
+            <a class="pill" href="tel:+971552088755">Call</a>
+          </div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:sahgiftservices@gmail.com">sahgiftservices@gmail.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:sahgiftservices@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <h3>Email</h3>
+          <a class="val" href="mailto:sahgiftservices@gmail.com">sahgiftservices@gmail.com</a>
+          <div class="ct-actions"><a class="pill primary" href="mailto:sahgiftservices@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Send an email</a></div>
+        </article>
+        <article class="ct">
+          <span class="ct-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+          <h3>Website</h3>
+          <a class="val" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener">www.sahinternationalgroup.com</a>
+          <div class="ct-actions"><a class="pill primary" href="https://www.sahinternationalgroup.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Visit website</a></div>
+        </article>
+      </div>
+      <div class="sm" role="group" aria-label="Social media">
+        <span class="sm-label">Follow us</span>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.6l.4-3H14V8.3c0-.9.3-1.5 1.6-1.5H17V4.2c-.3 0-1.2-.2-2.3-.2C12.4 4 11 5.4 11 7.8V10H8.5v3H11v8z"/></svg></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3v10.4a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14.5 3c.2 2.3 1.8 4 4 4.2"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2 id="cta-title">We deliver your emotions</h2>
+          <p>Send gifts to your loved ones.</p>
+        </div>
+        <a class="btn" href="#contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="home.html" aria-label="SAH International Group, home"><img src="assets/logos/SAH INTERNATIONAL GROUP LOGO.jpeg" alt="SAH International Group logo" width="118" height="118" loading="lazy"></a>
+        <p>Sixteen companies, one group.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="home.html#companies">Companies</a></li>
+          <li><a href="about-us.html">About Group</a></li>
+          <li><a href="about-ceo.html">About Founder/CEO</a></li>
+          <li><a href="board-members.html">Board Members</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our companies</h4>
+        <ul class="cols">
+          <li><a href="sah-international.html">SAH International</a></li>
+          <li><a href="ayham-international.html">Ayham International</a></li>
+          <li><a href="minsa-international.html">Minsa International</a></li>
+          <li><a href="alyan-international.html">Alyan International</a></li>
+          <li><a href="sah-travel-and-tours.html">SAH Travel &amp; Tours</a></li>
+          <li><a href="sah-consultancy.html">SAH Consultancy</a></li>
+          <li><a href="sah-properties.html">SAH Properties</a></li>
+          <li><a href="sah-furniture.html">SAH Furniture</a></li>
+          <li><a href="sah-gift-services.html">SAH Gift Services</a></li>
+          <li><a href="sah-online-store.html">SAH Online Store</a></li>
+          <li><a href="sah-leather.html">SAH Leather</a></li>
+          <li><a href="sah-logistics.html">SAH Logistics</a></li>
+          <li><a href="sah-educational-system.html">SAH Educational System</a></li>
+          <li><a href="sah-matrimonial.html">SAH Matrimonial</a></li>
+          <li><a href="sah-beauty-parlour.html">SA Beauty Parlour</a></li>
+          <li><a href="city-king-international.html">City King International</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">&copy; <span id="year">2026</span> SAH International Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
